@@ -39,6 +39,12 @@ x = x / x.std(axis=-1, keepdims=True)
 rec = inference.xreconstruct(model, torch.from_numpy(x), 128, 512, 16, nx_stride=6, nt_stride=50, batch_size=128, dx=4, fs=50)
 ```
 
+`scripts/denoise.py` applies these steps to a `.h5` or `.npy` recording. On the CPU it runs one worker process per physical core (see `--help`):
+
+```bash
+python scripts/denoise.py recording.h5 denoised.h5 --transpose   # dataset 'DAS' of shape (samples, channels)
+```
+
 | Checkpoint | Model | Training data | Channel spacing |
 |---|---|---|---|
 | `CN2S-synthetic4-complement-128x512-16x180_200.pt` | CN2S | synthetic | 4 m |

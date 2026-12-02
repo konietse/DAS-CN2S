@@ -243,9 +243,9 @@ def main():
 
     def reconstruct(x):
         if args.model == 'cn2s':
-            return inference.xreconstruct(model, x.to(device), nx, nt, nx_width, batch_size=128, dx=args.dx, fs=fs)
+            return inference.xreconstruct(model, x.to(device), nx, nt, nx_width, batch_size=128, dx=args.dx, fs=fs, verbose=False)
         if args.dx == 4:
-            return inference.xreconstruct(model, x.to(device), nx, nt, nx_width, batch_size=128, dx=args.dx, fs=fs, ende=True)
+            return inference.xreconstruct(model, x.to(device), nx, nt, nx_width, batch_size=128, dx=args.dx, fs=fs, ende=True, verbose=False)
         return inference.channelwise_reconstruct(model, x.to(device), nx, nt, batch_size=128)
 
     log_path = run_dir / 'log.csv'
